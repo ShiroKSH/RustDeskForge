@@ -1,5 +1,7 @@
 # Changelog
 
+## 0.1.1 (Unreleased)
+
 ## 0.1.0
 
 - Arrange six live widgets on your main Windows 11 desktop, including a launcher, clock, calendar, media controls, weather and CPU and RAM meters.
