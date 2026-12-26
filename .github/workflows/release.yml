@@ -1,0 +1,58 @@
+name: Windows release
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.ref_type == 'tag' && startsWith(github.ref_name, 'v')
+    runs-on: windows-2025
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    env:
+      CARGO_INCREMENTAL: "0"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Check version and draft
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $package = (cargo metadata --format-version 1 --no-deps --locked | ConvertFrom-Json).packages[0]
+          if ("v$($package.version)" -cne $env:GITHUB_REF_NAME) { throw "Version mismatch" }
+          $draft = gh release view $env:GITHUB_REF_NAME --json isDraft --jq '.isDraft'
+          if ($LASTEXITCODE -or $draft -ne 'true') { throw "Expected a draft release" }
+      - name: Build, test and package the portable app
+        shell: pwsh
+        run: |
+          $env:CARGO_ENCODED_RUSTFLAGS = ("--remap-path-prefix=$HOME=.", "--remap-path-prefix=$env:GITHUB_WORKSPACE=.", "-Clink-arg=/PDBALTPATH:%_PDB%") -join [char]31
+          cargo test --locked --release
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          cargo build --locked --release
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          ./scripts/package.ps1
+      - name: Attest the Windows downloads
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6
+        with:
+          subject-path: |
+            dist/RustDeskForge.exe
+            dist/RustDeskForge-Windows-x64.zip
+      - name: Attach signed provenance subjects and checksums to the draft
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $files = @('dist/RustDeskForge.exe', 'dist/RustDeskForge-Windows-x64.zip', 'dist/SHA256SUMS.txt')
+          gh release upload $env:GITHUB_REF_NAME @files
