@@ -86,6 +86,10 @@ Weather is off by default. Selecting a city requests its weather from [Open-Mete
 | Hide the selected widget | Delete |
 | Enlarge the preview and return | F11, Esc |
 
+## Screenshots and social images
+
+For a post or a review, download the [editor screenshot](docs/studio.png), [launcher screenshot](docs/launcher.png) or a 1280 × 640 cover in [English](https://raw.githubusercontent.com/ShiroKSH/RustDeskForge/main/docs/share-en.png) or [Russian](https://raw.githubusercontent.com/ShiroKSH/RustDeskForge/main/docs/share-ru.png).
+
 ## Build from source
 
 Use Windows 11 x64, the Rust MSVC toolchain pinned in `rust-toolchain.toml`, Visual Studio C++ Build Tools, the Windows SDK and WebView2.

@@ -87,6 +87,10 @@
 
 Погода выключена по умолчанию. После выбора города RustDeskForge запрашивает температуру и код погоды для фиксированных координат центра города в [Open-Meteo](https://open-meteo.com/) при запуске и затем раз в 30 минут. Координаты устройства не запрашиваются. Температура округляется, код отображается значком. Данные распространяются по [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Бесплатный API используется для [некоммерческих целей](https://open-meteo.com/en/terms). Остальные функции редактора работают без этого сервиса.
 
+## Для публикаций
+
+Для поста или обзора можно взять [снимок редактора](docs/studio.png), [панель запуска](docs/launcher.png) и обложки 1280 × 640 [на русском](https://raw.githubusercontent.com/ShiroKSH/RustDeskForge/main/docs/share-ru.png) или [на английском](https://raw.githubusercontent.com/ShiroKSH/RustDeskForge/main/docs/share-en.png).
+
 ## Исходный код
 
 Настройка среды, сборка и проверки описаны в `DEVELOPMENT.md`. Код проекта распространяется на условиях [MIT](LICENSE). Уведомления о библиотеках собраны в [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt).
